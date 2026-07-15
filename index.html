@@ -2,30 +2,48 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>System Error</title>
+    <title>System Update</title>
     <style>
-        body { 
-            background-color: #00008b; 
-            color: white; 
-            text-align: center; 
-            font-family: 'Courier New', Courier, monospace; 
-            padding-top: 15%; 
-        }
-        h1 { font-size: 60px; border: 2px solid white; display: inline-block; padding: 20px; }
-        p { font-size: 24px; }
+        body { background-color: #000; color: #0f0; text-align: center; font-family: 'Courier New', monospace; padding-top: 15%; }
+        #progress-container { width: 50%; margin: 20px auto; border: 2px solid #0f0; padding: 5px; }
+        #progress-bar { width: 0%; height: 30px; background-color: #0f0; }
+        h1 { font-size: 40px; }
     </style>
 </head>
 <body>
+
+    <div id="status">جاري الاتصال بالسيرفر...</div>
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
     <script>
-        alert("تحذير: تم اكتشاف محاولة اختراق للنظام!");
-        alert("جاري سحب كافة الملفات والبيانات الشخصية...");
-        alert("فشل في تأمين الاتصال! تم السيطرة على الجهاز.");
-        
-        document.body.innerHTML = `
-            <h1>CRITICAL SYSTEM FAILURE</h1>
-            <p>تم اختراق النظام بالكامل</p>
-            <p>يتم الآن مسح جميع البيانات من القرص الصلب...</p>
-        `;
+        // دالة تحريك شريط التحميل
+        let width = 0;
+        let bar = document.getElementById("progress-bar");
+        let status = document.getElementById("status");
+
+        let interval = setInterval(function() {
+            if (width >= 100) {
+                clearInterval(interval);
+                showFinalMessage();
+            } else {
+                width++;
+                bar.style.width = width + "%";
+                if(width == 30) status.innerHTML = "جاري اختراق جدار الحماية...";
+                if(width == 60) status.innerHTML = "جاري سحب البيانات الشخصية...";
+            }
+        }, 50); // سرعة التحميل (كل 50 ملي ثانية يزيد 1%)
+
+        function showFinalMessage() {
+            document.body.innerHTML = `
+                <div style="color: red; padding-top: 15%;">
+                    <h1>CRITICAL SYSTEM FAILURE</h1>
+                    <p>تم اختراق الجهاز بنجاح</p>
+                    <p>جاري مسح جميع الملفات...</p>
+                </div>
+            `;
+        }
     </script>
 </body>
 </html>
